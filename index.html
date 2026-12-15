@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stack Notes · 技术笔记</title>
+<meta name="description" content="记录前端开发、后端架构和工程实践中的问题与解法。">
+<style>
+*{box-sizing:border-box}
+body{--bg:white;--ink:#111d36;--muted:#596982;--blue:#245feb;--line:#e6ebf3;--soft:#eff5ff;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body.dark{--bg:#101725;--ink:#eef4ff;--muted:#afbdd5;--blue:#89b6ff;--line:#28364b;--soft:#1c2b44;color-scheme:dark}
+header{border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1040px,90%);margin:auto}
+nav,.brand,.tools,.row,.filters,.heading,footer{display:flex;align-items:center}
+nav{height:76px;gap:32px;font-size:15px;color:var(--muted)}
+.brand{font:bold 22px Arial;letter-spacing:-.8px;color:var(--ink);margin-right:auto;gap:10px}
+a,button{color:inherit;text-decoration:none}
+button{border:none;background:none;font:inherit;cursor:pointer;padding:4px}
+a:hover,button:hover,.active,.row:hover strong,article a{color:var(--blue)}
+.active{font-weight:bold}
+.tools{gap:17px;padding-left:24px;border-left:1px solid var(--line)}
+svg{display:block}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--soft),var(--bg) 165%);border-radius:20px;padding:55px 5%;margin:38px 0 44px;isolation:isolate}
+.hero svg{position:absolute;right:0;top:0;height:100%;z-index:-1}
+small{font:700 12px monospace;color:var(--blue);letter-spacing:2px}
+small:before{content:"";display:inline-block;vertical-align:middle;width:27px;height:2px;background:currentColor;margin-right:12px}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.25;margin:12px 0 16px;letter-spacing:-1px}
+h1 span{color:var(--blue)}
+.hero p{margin:0;font-size:17px;color:var(--muted)}
+.heading,footer{justify-content:space-between}
+.heading{padding-bottom:18px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;margin:0}
+.filters{gap:6px;color:var(--muted);font-size:14px}
+.filters button{padding:6px 15px;border-radius:24px}
+.filters .active{background:var(--soft)}
+.row{gap:22px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row i{width:68px;height:68px;display:grid;place-items:center;border-radius:16px;flex:none;background:color-mix(in srgb,currentColor 10%,var(--bg))}
+.row strong{font-size:20px;color:var(--ink)}
+.row p,time,footer,article aside{font-size:14px;color:var(--muted);margin:6px 0 0}
+time{margin:0 0 0 auto;white-space:nowrap;font:14px monospace}
+.row>svg{color:var(--muted);flex:none}
+footer{margin:45px auto}
+article{max-width:740px;margin:60px auto;line-height:2;font-size:17px}
+article h1{font-size:36px;margin-top:30px}
+article h2{margin-top:32px}
+pre,input{padding:18px;border-radius:10px;background:var(--soft);overflow:auto;font-size:15px}
+dialog{border:1px solid var(--line);border-radius:16px;width:min(600px,94%);background:var(--bg);color:inherit;padding:24px}
+dialog::backdrop{background:#101b3659}
+input{width:100%;border:none;margin:12px 0}
+dialog a,article h2 ~ a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.hero svg{right:-65px;height:85%;top:8%}.hero p{max-width:45%}}
+@media(max-width:680px){
+nav{height:64px;gap:14px;font-size:14px}.brand{font-size:17px;gap:5px}.brand svg{width:25px}.tools{padding:0;border:0;gap:6px}.tools a{display:none}
+.hero{padding:30px 6%;margin:22px 0 30px}.hero svg{width:62%;height:auto;top:12%;right:-10%}.hero p{max-width:56%;font-size:14px}small{font-size:10px;letter-spacing:1px}
+.heading{align-items:start;flex-direction:column;gap:12px;padding-bottom:12px}.filters{gap:1px}.filters button{padding:5px 10px}
+.row{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;align-items:start;padding:22px 0}.row i{width:44px;height:44px;border-radius:11px}.row i svg{width:24px}.row strong{font-size:17px}.row>svg{display:none}time{grid-column:2;margin:3px 0;font-size:12px}article h1{font-size:28px}}
+@media(max-width:390px){nav{gap:9px}.brand{font-size:15px}.filters button{padding:5px 7px}.hero svg{top:20%}}
+</style>
+<header><nav>
+<a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 32 32" fill="#2465f9"><path d="M0 9 16 1 32 9 16 17Z M0 16 5 13.5 16 19 27 13.5 32 16 16 24Z M0 23 5 20.5 16 26 27 20.5 32 23 16 31Z"/></svg>Stack Notes</a>
+<a href="#home">首页</a><a href="#archive">归档</a><a href="#about">关于</a>
+<div class="tools">
+<button id="search" aria-label="搜索文章"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+<button id="theme" aria-label="切换深浅主题"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a8 8 0 0 0 11 11Z"/></svg></button>
+<a href="https://github.com/endofworld233" aria-label="GitHub"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg></a>
+</div></nav></header>
+<main></main>
+<footer>© 2026 Stack Notes <a href="https://github.com/endofworld233">GitHub ↗</a></footer>
+<dialog><div class="heading"><b>搜索文章</b><button aria-label="关闭" onclick="this.closest('dialog').close()">✕</button></div><input type="search" aria-label="关键词" placeholder="输入标题、分类或正文关键词" autofocus><section></section></dialog>
+<template>
+<div class="hero"><small>TECH BLOG</small><h1>技术笔记<span>.</span></h1><p>记录编程实践，分享对技术与工程的思考。</p>
+<svg viewBox="0 0 510 270" aria-hidden="true">
+<defs>
+<pattern id="grid" width="68" height="38" patternUnits="userSpaceOnUse"><path d="M0 0 68 38M0 38 68 0" stroke="#5690ff" opacity=".18" stroke-width=".8"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/></linearGradient>
+<mask id="mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
+<linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#87d4ff"/><stop offset=".55" stop-color="#4085ff"/><stop offset="1" stop-color="#1844fa"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".5"><stop stop-color="white"/><stop offset=".52" stop-color="#d2e6ff"/><stop offset="1" stop-color="#79acff"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#6fbcff"/><stop offset=".48" stop-color="#205bfa"/><stop offset=".52" stop-color="#1235d7"/><stop offset="1" stop-color="#407dff"/></linearGradient>
+<path id="tile" d="M-98 -6 -10 -54Q0 -59 10 -54L98 -6Q109 0 98 6L10 54Q0 59 -10 54L-98 6Q-109 0 -98 -6Z"/>
+<g id="slab"><path d="M-103 0v12q0 4 6 7l87 48q10 5 20 0l87-48q6-3 6-7V0Z" fill="url(#edge)"/><use href="#tile" stroke="white"/></g>
+<g id="cube"><path d="M0 0v18l16 9V9Z" fill="#6fa6ff"/><path d="M32 0v18l-16 9V9Z" fill="#3067ef"/><path d="m0 0 16-9 16 9-16 9Z" fill="#aedaff"/></g>
+</defs>
+<rect width="100%" height="100%" fill="url(#grid)" mask="url(#mask)"/>
+<g fill="none" stroke="#6094ff"><path d="m75 148 64 36 250-140 73 41M112 62l303 169 74-41" stroke-dasharray="4 4"/><path d="m90 220 95-53v-43l70-39M470 70l-98 55v42l-77 43"/></g>
+<g fill="#467fff"><circle cx="75" cy="148" r="4"/><circle cx="112" cy="62" r="4"/><circle cx="415" cy="231" r="4"/><circle cx="470" cy="70" r="4"/></g>
+<use href="#cube" x="119" y="93"/><use href="#cube" x="416" y="147"/><use href="#cube" transform="translate(162 210) scale(.6)"/><use href="#cube" transform="translate(371 36) scale(.6)"/>
+<g transform="translate(274 91)">
+<use href="#tile" y="103" fill="#4480ff" opacity=".24" style="filter:blur(8px)"/>
+<use href="#slab" y="83" fill="url(#glass)" opacity=".7"/>
+<use href="#slab" y="42" fill="url(#glass)" opacity=".87"/>
+<use href="#slab" fill="url(#blue)"/>
+<use href="#tile" transform="scale(.9)" fill="none" stroke="#fff" opacity=".45"/>
+<path d="M-24 -10 -45 1 -24 12M24 -10 45 1 24 12M10 -17 -10 18" stroke="white" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></div>
+</template>
+<script>
+const posts = [
+  ['cache','2026-06-18','前端开发','深入理解 HTTP 缓存机制','从强缓存到协商缓存，理清浏览器复用资源的判断过程。',
+   '#2772ef','M2 12a10 10 0 0 0 18 6M22 12A10 10 0 0 0 4 6M4 1v5h5m11 17v-5h-5M12 7v5l3 2',
+   '打开一篇博客，浏览器拿到了 HTML 和带内容哈希的脚本。第二次访问时，我们希望正文能及时更新，同时避免重复下载脚本。两种文件需要不同的缓存策略。',
+   '先判断新鲜度','给带哈希的脚本设置一年有效期。正常访问时，只要缓存仍然新鲜，浏览器通常可以直接读取本地副本。文件内容改变时，构建工具必须生成新文件名，并更新 HTML 引用。',
+   'Cache-Control: public, max-age=31536000, immutable',
+   '再验证版本','对 HTML 使用 no-cache。它允许存储副本，但复用前必须验证。浏览器把上次收到的 ETag 放进 If-None-Match，服务器确认版本相同就返回 304，省掉正文传输。内容变了则返回 200 和新正文。若连存储都不允许，应使用 no-store。',
+   '在浏览器开发者工具中取消勾选 Disable cache，通过普通链接再次进入页面。观察 Network 的状态码和传输大小，区分本地命中、304 验证和完整下载。'],
+  ['index','2026-06-12','后端开发','MySQL 联合索引的设计与优化','用一条订单查询理解最左前缀、排序与回表成本。',
+   '#079979','M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0',
+   '订单列表通常只展示某个用户最近的 20 笔订单。如果只给 user_id 建索引，数据库可能仍要读取该用户的大量记录，再排序取前 20 条。',
+   '按查询组织列','先用等值条件定位用户，再按时间和唯一编号倒序扫描。同一秒创建的订单也有确定的顺序。下面假设 id 是主键。',
+   'CREATE INDEX recent ON orders(user_id, created_at, id);\nSELECT id, created_at FROM orders\nWHERE user_id = 42\nORDER BY created_at DESC, id DESC LIMIT 20;',
+   '用执行计划验证','在 MySQL 8.0.18 及以上版本的测试库中，给 SELECT 加上 EXPLAIN ANALYZE。检查实际扫描行数和是否出现排序节点。这里查询的列都在索引中，可通过覆盖索引减少回表。',
+   '若改成查询所有用户最近的订单，首列不再固定，原索引无法直接提供全局时间顺序。为新查询增设索引前，先评估写入频率和存储开销。'],
+  ['git','2026-06-05','工程实践','用 Git Worktree 并行处理多个分支','保留当前改动，在独立目录里完成紧急修复。',
+   '#8855da','M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M5 8v8m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 8q0 6-6 6t-6 3',
+   '功能分支上有未完成的修改，这时要从主分支修一个排版问题。可以让两个工作目录共享提交历史，同时各自保留暂存区和文件。',
+   '创建临时工作目录','在项目根目录执行下面的命令。先更新远程引用，再从 origin/main 创建修复分支。确保目标目录和分支名尚未使用。',
+   'git fetch origin\ngit worktree add -b fix/layout ../layout-fix origin/main\ngit worktree list',
+   '完成后清理','在新目录安装依赖、验证并提交修复。两个目录的服务如果同时启动，记得分配不同端口。确认修复已提交，且临时目录没有要保留的本地文件后，回到原目录执行 git worktree remove ../layout-fix。',
+   '移除工作目录会保留分支。若 Git 提示存在未提交的改动，先检查临时目录的 git status，避免丢失工作。'],
+  ['grid','2026-05-28','前端开发','让 CSS Grid 自动决定列数','用 auto-fit 和 minmax 构建适应容器宽度的卡片列表。',
+   '#dc8020','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+   '卡片列表可能同时出现在主栏和侧栏。两者拥有相同的视口宽度，可用空间却不同。让网格根据父容器的实际宽度安排卡片，可以减少对媒体查询的依赖。',
+   '设置宽度下限','每列至少 16rem，剩余空间均分。容器小于 16rem 时，min 函数会把下限收窄到容器宽度。',
+   '.cards {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n}',
+   '检查空列','在宽度为 52rem 的容器里只放两张卡片。auto-fit 会折叠空列，让两张卡片铺满一行。换成 auto-fill 则保留第三列的空间。',
+   '最后放入一段没有空格的长链接。如果文字溢出卡片，可以对正文设置 overflow-wrap: anywhere，并检查图片是否限制了最大宽度。']
+]
+const $ = s => document.querySelector(s)
+const main = $('main'), modal = $('dialog'), input = $('input')
+const links = list => list.map(([id,date,cat,title]) =>
+  `<a href="#${id}">${date}　${title}</a>`).join('')
+function showList(category) {
+  $('.filters').innerHTML = ['全部',...new Set(posts.map(p=>p[2]))].map(c=>
+    `<button class="${category===c?'active':''}">${c}</button>`).join('')
+  $('.list').innerHTML = posts.filter(p=>category==='全部'||category===p[2]).map(([id,date,cat,title,desc,color,path])=>
+    `<a class="row" href="#${id}"><i style="color:${color}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg></i>
+    <div><strong>${title}</strong><p>${desc}</p></div><time>${date}</time>
+    <svg width="18" height="18" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>`).join('')
+}
+function render(){
+  modal.close()
+  const page = location.hash.slice(1)||'home', post = posts.find(p=>p[0]===page)
+  document.querySelectorAll('nav>a:not(.brand)').forEach(a=>a.classList.toggle('active',a.hash==='#'+page))
+  if(post){
+    const [id,date,cat,title,, , ,intro,h1,p1,code,h2,p2,end] = post
+    main.innerHTML = `<article><a href="#home">← 全部文章</a><h1>${title}</h1><aside>${date} · ${cat}</aside><p>${intro}</p><h2>${h1}</h2><p>${p1}</p><pre><code></code></pre><h2>${h2}</h2><p>${p2}</p><p>${end}</p></article>`
+    $('code').textContent = code
+  }else if(page==='archive'){
+    main.innerHTML = '<article><h1>文章归档</h1>'+[...new Set(posts.map(p=>p[1].slice(0,4)))].map(year=>'<h2>'+year+'</h2>'+links(posts.filter(p=>p[1].startsWith(year)))).join('')+'</article>'
+  }else if(page==='about'){
+    main.innerHTML = '<article><h1>关于 Stack Notes</h1><p>你好，我是 <a href="https://github.com/endofworld233">@endofworld233</a>。这里收集前端开发、数据库和工程工具的实践笔记。</p><p>每篇笔记从一个具体问题出发，给出可以动手尝试的例子，再介绍如何验证结果。</p><a href="#archive">浏览全部文章 →</a></article>'
+  }else{
+    main.innerHTML = $('template').innerHTML+'<div class="heading"><h2>最新文章</h2><div class="filters"></div></div><section class="list"></section>'
+    $('.filters').onclick = e=>{if(e.target.matches('button')) showList(e.target.textContent)}
+    showList('全部')
+  }
+  document.title = $('h1').textContent+' · Stack Notes'
+  scrollTo(0,0)
+}
+input.oninput = ()=> $('dialog section').innerHTML = links(posts.filter(p=>p.join(' ').toLowerCase().includes(input.value.trim().toLowerCase()))) || '未找到相关文章'
+$('#search').onclick = ()=>{input.value='';input.oninput();modal.showModal()}
+modal.onclick = e=>{if(e.target.matches('a')) modal.close()}
+document.body.classList.toggle('dark',localStorage.theme==='dark')
+$('#theme').onclick = ()=>localStorage.theme=document.body.classList.toggle('dark')?'dark':'light'
+onhashchange=render
+render()
+</script>
+</html>
